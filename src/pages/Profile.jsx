@@ -1,0 +1,10 @@
+import { useEffect, useState } from 'react'
+import { useAppData } from '../context/AppDataContext'
+import { useAuth } from '../context/AuthContext'
+export default function Profile(){
+ const {profile,saveProfile}=useAppData(); const {user,updateCurrentUser}=useAuth()
+ const [form,setForm]=useState(()=>({firstName:user?.firstName||profile.firstName||'',lastName:user?.lastName||profile.lastName||'',email:user?.email||profile.email||'',company:user?.company||profile.company||'',role:user?.role||profile.role||'Administrador'})); const [saved,setSaved]=useState(false)
+ useEffect(()=>{if(user)setForm({firstName:user.firstName||'',lastName:user.lastName||'',email:user.email||'',company:user.company||'',role:user.role||'Administrador'})},[user])
+ const submit=e=>{e.preventDefault();saveProfile(form);updateCurrentUser(form);setSaved(true);setTimeout(()=>setSaved(false),2000)};const initials=`${form.firstName?.[0]||'U'}${form.lastName?.[0]||''}`.toUpperCase()
+ return <div className="page"><div className="page-heading"><div><span className="eyebrow">PERFIL</span><h1>Minha conta</h1><p>Atualize seus dados pessoais.</p></div></div><div className="profile-grid"><section className="panel profile-card"><div className="profile-avatar">{initials}</div><h2>{form.firstName} {form.lastName}</h2><p>{form.role}</p></section><form className="panel" onSubmit={submit}><h2>Dados pessoais</h2>{saved&&<div className="notice notice--success">✓ Alterações salvas.</div>}<div className="grid-2"><label>Nome<input value={form.firstName} onChange={e=>setForm({...form,firstName:e.target.value})}/></label><label>Sobrenome<input value={form.lastName} onChange={e=>setForm({...form,lastName:e.target.value})}/></label></div><label>E-mail<input type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></label><label>Empresa<input value={form.company} onChange={e=>setForm({...form,company:e.target.value})}/></label><button className="btn btn--primary">Salvar alterações</button></form></div></div>
+}

@@ -1,0 +1,41 @@
+PLACEHOLDER REACT - COMO RODAR NO VS CODE
+=========================================
+
+1) Instale o Node.js LTS (recomendado: Node 20 ou superior).
+2) Extraia o ZIP.
+3) Abra NO VS CODE a pasta em que aparecem diretamente:
+   - package.json
+   - index.html
+   - src
+4) Abra Terminal > New Terminal.
+5) Confira se o terminal está na pasta correta:
+
+   dir
+
+   O arquivo package.json precisa aparecer na lista.
+
+6) Rode:
+
+   npm install
+
+7) Depois:
+
+   npm run dev
+
+8) Abra o endereço exibido pelo Vite, normalmente:
+
+   http://localhost:5173
+
+CONTA DE DEMONSTRAÇÃO
+---------------------
+E-mail: demo@placeholder.com
+Senha: Placeholder@123
+
+BUILD DE PRODUÇÃO
+-----------------
+npm run build
+npm run preview
+
+SE APARECER "Could not read package.json"
+------------------------------------------
+Você está no diretório errado. Use "cd" até entrar na pasta onde package.json está visível e rode npm install novamente.
